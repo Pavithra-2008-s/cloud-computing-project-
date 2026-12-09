@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXORA Mobility | Intelligent Journey Planner</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="NEXORA home"><span class="brand-mark">N</span><span><b>NEXORA</b><small>MOBILITY INTELLIGENCE</small></span></a>
+    <div class="top-status"><span class="pulse"></span> API ROUTE ENGINE <span class="status-divider">/</span> CLOUD-READY PROTOTYPE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CLOUD-BASED MULTI-MODAL TRANSPORTATION</div>
+      <h1>Every journey.<br><span>One intelligent view.</span></h1>
+      <p>Plan, compare and optimize your journey with map-based route discovery.</p>
+    </section>
+
+    <section class="planner panel">
+      <div class="section-head"><div><span class="step">01</span><h2>Plan your journey</h2></div><span class="micro-label">SOURCE → DESTINATION</span></div>
+      <form id="routeForm">
+        <div class="location-grid">
+          <label class="field"><span>Pickup location</span><div class="input-wrap"><span class="pin green-pin">●</span><input id="pickup" name="pickup" placeholder="Enter pickup or use current location" autocomplete="street-address" required><button type="button" id="currentLocation" class="icon-button" title="Use my current location" aria-label="Use my current location">◎</button></div></label>
+          <label class="field"><span>Destination</span><div class="input-wrap"><span class="pin end-pin">◆</span><input id="destination" name="destination" placeholder="Where do you want to go?" autocomplete="street-address" required></div></label>
+        </div>
+        <div class="form-bottom">
+          <label class="preference-label">Optimize for
+            <select id="preference"><option value="balanced">Balanced journey</option><option value="cheapest">Lowest estimated cost</option><option value="fastest">Shortest estimated time</option></select>
+          </label>
+          <button class="primary-button" id="submitButton" type="submit"><span>Explore routes</span><b>↗</b></button>
+        </div>
+      </form>
+      <p id="statusMessage" class="status-message" role="status">Enter two locations to compare available options.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="map-panel panel">
+        <div class="map-heading"><div><span class="step">02</span><div><h2>Live route canvas</h2><p>Move, zoom and explore the map</p></div></div><span class="map-live"><i></i> INTERACTIVE</span></div>
+        <div class="map-toolbar" aria-label="Map layers">
+          <button class="layer-button active" data-layer="street" type="button">Street</button>
+          <button class="layer-button" data-layer="satellite" type="button">Satellite</button>
+          <button class="layer-button" data-layer="terrain" type="button">Terrain</button>
+          <button id="fitRoute" class="map-tool" type="button" title="Fit route in map">Fit route ⤢</button>
+          <button id="streetView" class="map-tool" type="button" title="Open Google Street View">Street View ↗</button>
+        </div>
+        <div id="map" aria-label="Interactive journey map"></div>
+        <div class="map-legend"><span><i class="legend-origin"></i> Pickup</span><span><i class="legend-destination"></i> Destination</span><span><i class="legend-route"></i> Selected road route</span></div>
+      </div>
+
+      <aside class="results-panel panel">
+        <div class="section-head"><div><span class="step">03</span><h2>Route comparison</h2></div><span class="micro-label" id="optionCount">WAITING</span></div>
+        <div id="routeSummary" class="route-summary empty-summary"><div class="summary-icon">↗</div><h3>Your route will appear here</h3><p>Submit a journey to compare estimated time, distance and cost.</p></div>
+        <div id="routeCards" class="route-cards"></div>
+        <div class="transit-section">
+          <div class="transit-heading"><h3>Public transport discovery</h3><span class="micro-label">BUS + RAIL</span></div>
+          <p class="transit-note">Nearby stops are discovery hints. Use transit directions to confirm the complete itinerary and schedule.</p>
+          <div id="transitCards" class="transit-cards">
+            <button class="transit-card" disabled><span>🚌</span><b>Bus</b><small>Stops appear after searching</small></button>
+            <button class="transit-card" disabled><span>🚆</span><b>Train</b><small>Stations appear after searching</small></button>
+          </div>
+        </div>
+        <div class="recommendation-box"><span class="recommendation-icon">✳</span><div><b>Route optimization</b><p id="recommendationText">Recommendations use your selected preference and the data currently available.</p></div></div>
+        <button type="button" id="saveRoute" class="secondary-button" disabled>＋ Save this journey</button>
+      </aside>
+    </section>
+
+    <section class="architecture panel">
+      <div class="section-head"><div><span class="step">04</span><h2>Platform architecture</h2></div><span class="micro-label">PROJECT MODULES</span></div>
+      <div class="architecture-grid">
+        <article><span class="arch-icon">⌖</span><b>Journey planning</b><p>Pickup, destination and travel preference inputs.</p></article>
+        <article><span class="arch-icon">⇄</span><b>API integration</b><p>Geocoding, road routing and nearby transit discovery.</p></article>
+        <article><span class="arch-icon">▤</span><b>Data processing</b><p>Normalize distance, time and illustrative fare estimates.</p></article>
+        <article><span class="arch-icon">✳</span><b>Route optimization</b><p>Rank comparable options by cost, time or balance.</p></article>
+        <article><span class="arch-icon">☁</span><b>Database layer</b><p>Save searches and journeys in SQLite for this prototype.</p></article>
+      </div>
+      <div class="cloud-note"><span>☁</span><p><b>Cloud computing note</b> This prototype demonstrates centralized backend processing and database persistence. For true cloud deployment, configure a hosted database and deploy the Flask app to a cloud service.</p></div>
+    </section>
+    <footer><span>© NEXORA Mobility · Academic prototype</span><span>External map services require an internet connection.</span></footer>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
